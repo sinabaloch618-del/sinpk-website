@@ -4,236 +4,459 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sinpk | Digital Identity</title>
+<meta name="theme-color" content="#080808">
+<meta name="description" content="کارت دیجیتال رسمی Sinpk">
+<title>SINPK | Digital Card</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --gold: #e9c46a;
+  --gold-light: #ffe7a3;
+  --black: #080808;
+}
+
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px 15px;
-    background:
-        radial-gradient(circle at top, #30250c, transparent 45%),
-        #050505;
-    color: #fff;
-    font-family: Tahoma, Arial, sans-serif;
+  min-height: 100vh;
+  font-family: 'Vazirmatn', sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 10%, #49381955, transparent 50%),
+    radial-gradient(ellipse at 10% 90%, #9b721522, transparent 45%),
+    var(--black);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
+  overflow-x: hidden;
 }
 
+/* نورهای پس زمینه */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: #d6a83b;
+  filter: blur(130px);
+  opacity: .13;
+  animation: glow 8s infinite alternate;
+  pointer-events: none;
+}
+
+body::before {
+  top: -120px;
+  right: -100px;
+}
+
+body::after {
+  bottom: -120px;
+  left: -100px;
+  animation-delay: 3s;
+}
+
+@keyframes glow {
+  from { transform: scale(.8); opacity: .08; }
+  to { transform: scale(1.4); opacity: .22; }
+}
+
+/* ذرات طلایی */
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  bottom: -15px;
+  width: 3px;
+  height: 3px;
+  background: var(--gold-light);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--gold);
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+/* کارت اصلی */
 .card {
-    width: 100%;
-    max-width: 410px;
-    padding: 38px 25px;
-    text-align: center;
-    border: 1px solid #b99545;
-    border-radius: 28px;
-    background: linear-gradient(145deg, #171717, #080808);
-    box-shadow: 0 0 35px #c49a3a22;
-    animation: appear 1s ease;
+  width: 100%;
+  max-width: 390px;
+  position: relative;
+  z-index: 2;
+  padding: 35px 25px;
+  border: 1px solid #d7b45a55;
+  border-radius: 28px;
+  text-align: center;
+  background: linear-gradient(145deg, #ffffff12, #ffffff04);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 20px 70px #000b,
+    0 0 35px #d9ad4430,
+    inset 0 0 25px #ffffff08;
+  transform-style: preserve-3d;
+  animation: enter 1.1s ease both;
+  transition: transform .15s ease, box-shadow .3s;
 }
 
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+@keyframes enter {
+  from { opacity: 0; transform: translateY(35px) scale(.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.card:hover {
+  box-shadow: 0 25px 80px #000, 0 0 45px #e9c46a44;
+}
+
+/* عکس پروفایل */
+.profile-wrap {
+  width: 145px;
+  height: 145px;
+  margin: 0 auto 20px;
+  padding: 5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff0b3, #b88a2d, #fff0b3);
+  box-shadow: 0 0 20px #e9c46a77;
+  animation: profileGlow 3s infinite alternate;
+  transform: translateZ(35px);
+}
+
+@keyframes profileGlow {
+  from { box-shadow: 0 0 12px #e9c46a66; }
+  to { box-shadow: 0 0 35px #e9c46acc; }
 }
 
 .profile {
-    width: 145px;
-    height: 145px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 3px solid #d5ad55;
-    padding: 5px;
-    box-shadow: 0 0 25px #d5ad5570;
-    margin-bottom: 22px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #111;
 }
 
+/* عنوان */
 h1 {
-    font-size: 40px;
-    color: #e6c16c;
-    letter-spacing: 3px;
-    margin-bottom: 10px;
+  font-size: 35px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  background: linear-gradient(90deg, #9c742d, #fff1b5, #d6a83b, #fff1b5);
+  background-size: 250%;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: shine 5s linear infinite;
+  transform: translateZ(25px);
+}
+
+@keyframes shine {
+  to { background-position: 250%; }
 }
 
 .subtitle {
-    color: #bda66d;
-    font-size: 12px;
-    letter-spacing: 4px;
-    margin-bottom: 32px;
+  color: #c9b987;
+  font-size: 13px;
+  margin: 8px 0 25px;
+  letter-spacing: 2px;
+}
+
+.line {
+  width: 65px;
+  height: 2px;
+  margin: 0 auto 25px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* لینک ها */
+.links {
+  display: grid;
+  gap: 13px;
+  transform: translateZ(20px);
 }
 
 .info {
-    display: block;
-    padding: 17px;
-    margin: 14px 0;
-    color: #e9d8a8;
-    text-decoration: none;
-    background: #111;
-    border: 1px solid #80652f;
-    border-radius: 13px;
-    font-size: 17px;
-    direction: ltr;
-    transition: .3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #d8b65a55;
+  border-radius: 13px;
+  color: #f6e6b4;
+  text-decoration: none;
+  background: #ffffff08;
+  transition: .3s;
+  font-size: 14px;
 }
 
 .info:hover {
-    background: #b18b3e;
-    color: #080808;
-    transform: translateY(-4px);
-    box-shadow: 0 5px 20px #c49a3a44;
+  transform: translateY(-4px);
+  background: #d8ad4030;
+  border-color: var(--gold);
+  box-shadow: 0 7px 25px #d8ad4030;
+  color: white;
 }
 
-.save {
-    display: inline-block;
-    margin-top: 20px;
-    padding: 15px 28px;
-    color: #080808;
-    background: linear-gradient(135deg, #f1d58a, #a77c2e);
-    border-radius: 12px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: .3s;
-}
-
-.save:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 20px #d5ad5570;
-}
-
-.footer {
-    margin-top: 30px;
-    color: #777;
-    font-size: 11px;
-    letter-spacing: 2px;
-}
 .social-icon {
-    width: 24px;
-    height: 24px;
-    vertical-align: middle;
-    margin-left: 8px;
-    border-radius: 6px;
-}
-/* افکت طلایی دکمه‌ها */
-.info {
-    border: 1px solid #d4af37;
-    box-shadow: 0 0 8px rgba(212, 175, 55, 0.2);
-    transition: all 0.3s ease;
+  width: 23px;
+  height: 23px;
+  border-radius: 6px;
 }
 
-.info:hover {
-    background: linear-gradient(135deg, #d4af37, #fff1a8);
-    color: #111;
-    box-shadow: 0 0 20px #d4af37;
-    transform: scale(1.05);
+/* دکمه ها */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+  transform: translateZ(25px);
 }
 
-/* نور طلایی عکس پروفایل */
-.profile {
-    box-shadow: 0 0 15px #d4af37, 0 0 35px rgba(212, 175, 55, 0.5);
-    transition: 0.4s ease;
+.action {
+  border: 1px solid #d8b65a88;
+  border-radius: 12px;
+  padding: 12px 8px;
+  color: var(--gold-light);
+  background: linear-gradient(135deg, #d8ad4022, #ffffff08);
+  font-family: inherit;
+  font-size: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: .3s;
 }
 
-.profile:hover {
-    box-shadow: 0 0 25px #ffd700, 0 0 55px #d4af37;
-    transform: scale(1.04);
-}
-/* انیمیشن ورود کارت */
-body {
-    animation: fadeIn 1.5s ease;
+.action:hover {
+  background: #d8ad4055;
+  transform: translateY(-3px);
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+/* پایین کارت */
+.footer {
+  margin-top: 28px;
+  font-size: 11px;
+  color: #9e916e;
+  letter-spacing: 2px;
 }
 
-/* درخشش طلایی پس‌زمینه */
-body::before {
-    content: "";
-    position: fixed;
-    width: 300px;
-    height: 300px;
-    background: #d4af37;
-    filter: blur(150px);
-    opacity: 0.15;
-    top: 10%;
-    left: 10%;
-    z-index: -1;
-    pointer-events: none;
-}
-h1 {
-    background: linear-gradient(
-        90deg,
-        #b8860b,
-        #fff1a8,
-        #d4af37,
-        #fff1a8,
-        #b8860b
-    );
-    background-size: 200% auto;
-    color: transparent;
-    background-clip: text;
-    -webkit-background-clip: text;
-    animation: goldShine 3s linear infinite;
+.footer span {
+  color: var(--gold);
 }
 
-@keyframes goldShine {
-    to {
-        background-position: 200% center;
-    }
+/* موبایل */
+@media (max-width: 420px) {
+  .card { padding: 30px 19px; }
+  h1 { font-size: 31px; }
+  .profile-wrap { width: 130px; height: 130px; }
+}
+
+/* کاهش انیمیشن برای تنظیمات دسترس پذیری */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
 }
 </style>
 </head>
 
 <body>
-<div class="card">
 
-    <img class="profile"
-         src="images/profile.jpg"
-         alt="Sinpk">
+<div id="particles"></div>
 
-    <h1>Sinok</h1>
+<main class="card" id="card">
 
-    <div class="subtitle">PERSONAL DIGITAL CARD</div>
+  <div class="profile-wrap">
+    <img class="profile" src="images/profile.jpg" alt="Sinpk">
+  </div>
 
-    <a class="info" href="https://rubika.ir/B4loch_OK">
-    <img class="social-icon" src="https://www.google.com/s2/favicons?domain=rubika.ir&sz=64" alt="Rubika">
-    @B4loch_OK
-</a>
+  <h1>SINPK</h1>
+  <p class="subtitle">DIGITAL IDENTITY • OFFICIAL</p>
 
-<a class="info" href="https://instagram.com/sin7o_k">
-    <img class="social-icon" src="https://www.google.com/s2/favicons?domain=instagram.com&sz=64" alt="Instagram">
-    @sin7o_k
-</a>
+  <div class="line"></div>
+
+  <section class="links">
+
+    <a class="info" href="https://rubika.ir/B4loch_OK" target="_blank" rel="noopener">
+      <img class="social-icon"
+      src="https://www.google.com/s2/favicons?domain=rubika.ir&sz=64"
+      alt="Rubika">
+      @B4loch_OK
+    </a>
+
+    <a class="info" href="https://instagram.com/sin7o_k" target="_blank" rel="noopener">
+      <img class="social-icon"
+      src="https://www.google.com/s2/favicons?domain=instagram.com&sz=64"
+      alt="Instagram">
+      @sin7o_k
+    </a>
 
     <a class="info" href="tel:9961083578">
-        📞 9961083578
+      ☎️ تماس با من
     </a>
 
-    <a class="save" href="contact.vcf">
-        ✦ ذخیره مخاطب ✦
+  </section>
+
+  <div class="actions">
+
+    <a class="action" href="contact.vcf" download>
+      ✦ ذخیره مخاطب
     </a>
 
-    <div class="footer">SINPK © 2026</div>
+    <button class="action" id="shareBtn">
+      ↗ اشتراک گذاری
+    </button>
 
-</div>
+    <button class="action" id="musicBtn">
+      ♪ پخش موزیک
+    </button>
+
+    <button class="action" id="topBtn">
+      ↑ رفتن به بالا
+    </button>
+
+  </div>
+
+  <div class="footer">
+    POWERED BY <span>SINPK</span> ✦
+  </div>
+
+</main>
+
+<script>
+// ساخت ذرات طلایی
+const particles = document.getElementById("particles");
+
+for (let i = 0; i < 35; i++) {
+  const p = document.createElement("span");
+  p.className = "particle";
+  p.style.left = Math.random() * 100 + "%";
+  p.style.animationDuration = (5 + Math.random() * 10) + "s";
+  p.style.animationDelay = (Math.random() * 10) + "s";
+  p.style.opacity = Math.random() * .8 + .2;
+  p.style.transform = `scale(${Math.random() * 2 + .5})`;
+  particles.appendChild(p);
+}
+
+// افکت سه بعدی کارت
+const card = document.getElementById("card");
+
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  card.addEventListener("mousemove", (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    card.style.transform =
+      `perspective(1000px) rotateX(${(0.5-y)*8}deg) rotateY(${(x-0.5)*8}deg)`;
+  });
+
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = "perspective(1000px) rotateX(0) rotateY(0)";
+  });
+}
+
+// اشتراک گذاری
+document.getElementById("shareBtn").addEventListener("click", async () => {
+  const data = {
+    title: "SINPK",
+    text: "کارت دیجیتال رسمی من",
+    url: location.href
+  };
+
+  if (navigator.share) {
+    try {
+      await navigator.share(data);
+    } catch (e) {}
+  } else if (navigator.clipboard) {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      alert("لینک سایت کپی شد!");
+    } catch (e) {
+      prompt("لینک سایت:", location.href);
+    }
+  } else {
+    prompt("لینک سایت:", location.href);
+  }
+});
+
+// موزیک پس زمینه ساخته شده با صدای الکترونیکی
+let audioContext;
+let oscillators = [];
+let playing = false;
+
+function startMusic() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioCtx) {
+    alert("مرورگر شما از پخش صدای پس‌زمینه پشتیبانی نمی‌کند.");
+    return;
+  }
+
+  audioContext = new AudioCtx();
+
+  const notes = [110, 164.81, 220];
+
+  notes.forEach((freq, i) => {
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    osc.type = "sine";
+    osc.frequency.value = freq;
+    gain.gain.value = 0.025;
+
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+    osc.start();
+
+    oscillators.push(osc);
+  });
+
+  playing = true;
+  document.getElementById("musicBtn").textContent = "Ⅱ توقف موزیک";
+}
+
+function stopMusic() {
+  oscillators.forEach(o => {
+    try { o.stop(); } catch(e) {}
+  });
+
+  oscillators = [];
+
+  if (audioContext) {
+    audioContext.close();
+    audioContext = null;
+  }
+
+  playing = false;
+  document.getElementById("musicBtn").textContent = "♪ پخش موزیک";
+}
+
+document.getElementById("musicBtn").addEventListener("click", () => {
+  if (playing) stopMusic();
+  else startMusic();
+});
+
+// رفتن به بالا
+document.getElementById("topBtn").addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+</script>
+
 </body>
 </html>
