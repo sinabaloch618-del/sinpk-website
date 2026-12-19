@@ -3,133 +3,600 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SINOK | Digital Identity</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#020817">
+<title>SINOK | Official Digital Card</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;background:#020611;
- display:flex;justify-content:center;align-items:flex-start;
- padding:15px;color:white;font-family:Tahoma,Arial,sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap');
+
+:root {
+  --blue: #08aaff;
+  --ice: #b8efff;
+  --dark: #020817;
 }
-.card{
- width:min(100%,600px);position:relative;line-height:0;
- border-radius:18px;overflow:hidden;
- box-shadow:0 0 35px #007bff88,0 0 90px #0044ff44;
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 35px 15px;
+  font-family: Vazirmatn, sans-serif;
+  color: white;
+  background:
+    radial-gradient(ellipse at 50% 40%, #063a72 0%, transparent 45%),
+    radial-gradient(ellipse at 10% 90%, #07518a 0%, transparent 40%),
+    radial-gradient(ellipse at 90% 10%, #07346b 0%, transparent 40%),
+    linear-gradient(145deg, #01040c, #03152e 55%, #01040c);
+  overflow-x: hidden;
 }
-.card img{width:100%;height:auto;display:block}
-.hotspots{
- position:absolute;inset:0;
+
+/* ستاره های پس زمینه */
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
 }
-.hotspot{
- position:absolute;display:flex;align-items:center;justify-content:center;
- border:1px solid #47caff88;border-radius:12px;
- background:#001c3b22;color:white;
- text-decoration:none;line-height:1.4;
- font-size:clamp(10px,2.5vw,15px);
- text-shadow:0 0 8px #00aaff;
- box-shadow:0 0 12px #008cff55;
- backdrop-filter:blur(2px);
- cursor:pointer;
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #b8efff;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #08aaff;
+  animation: twinkle 2s infinite alternate;
 }
-.hotspot:active{background:#008cff88}
-.rubika{top:70%;right:8%;width:38%;height:5%}
-.instagram{top:70%;left:8%;width:38%;height:5%}
-.call{top:77%;right:8%;width:38%;height:5%}
-.contact{top:77%;left:8%;width:38%;height:5%}
-.share{top:84%;right:8%;width:38%;height:5%}
-.music{top:84%;left:8%;width:38%;height:5%}
-.top{
- position:fixed;bottom:18px;left:18px;z-index:5;
- border:1px solid #00bfff;background:#00152c;color:white;
- padding:12px 16px;border-radius:30px;cursor:pointer;
- box-shadow:0 0 15px #008cff88;
+
+@keyframes twinkle {
+  from { opacity: .15; transform: scale(.6); }
+  to { opacity: 1; transform: scale(1.5); }
+}
+
+.orb {
+  position: fixed;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: #008cff;
+  filter: blur(120px);
+  opacity: .16;
+  pointer-events: none;
+  animation: drift 9s ease-in-out infinite alternate;
+}
+
+.orb.one { top: 10%; left: -100px; }
+.orb.two { bottom: 0; right: -100px; animation-delay: 3s; }
+
+@keyframes drift {
+  to { transform: translate(60px, -50px) scale(1.3); }
+}
+
+/* کارت اصلی */
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 470px;
+  margin: auto;
+}
+
+.card {
+  position: relative;
+  padding: 30px 24px 22px;
+  border: 1px solid #19aaff88;
+  border-radius: 32px;
+  background: linear-gradient(145deg, #061b36dd, #020916eF);
+  box-shadow:
+    0 0 25px #008cff55,
+    0 0 90px #008cff22,
+    inset 0 0 35px #008cff15;
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+  animation: entrance 1.2s ease both;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: -80%;
+  left: -40%;
+  width: 180%;
+  height: 100%;
+  background: linear-gradient(transparent, #17aaff12, transparent);
+  transform: rotate(-25deg);
+  animation: sweep 7s infinite linear;
+  pointer-events: none;
+}
+
+@keyframes sweep {
+  to { top: 150%; }
+}
+
+@keyframes entrance {
+  from { opacity: 0; transform: translateY(35px) scale(.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* تاج و لوگو */
+.crown {
+  font-size: 55px;
+  color: var(--ice);
+  text-shadow: 0 0 20px var(--blue);
+  margin-bottom: -12px;
+  animation: crownGlow 2s infinite alternate;
+}
+
+@keyframes crownGlow {
+  to { filter: drop-shadow(0 0 16px #00aaff); }
+}
+
+.brand {
+  font-size: clamp(42px, 12vw, 65px);
+  font-weight: 900;
+  letter-spacing: 5px;
+  line-height: 1.3;
+  color: transparent;
+  background: linear-gradient(180deg, #fff, #69cfff 45%, #0879cc);
+  background-clip: text;
+  -webkit-background-clip: text;
+  filter: drop-shadow(0 0 13px #008cff);
+}
+
+.tag {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #b9eaff;
+  margin-bottom: 22px;
+}
+
+/* شعار */
+.slogan {
+  color: #a5ddff;
+  font-size: 17px;
+  line-height: 2;
+  font-style: italic;
+  text-shadow: 0 0 12px #008cff;
+  margin-bottom: 24px;
+}
+
+/* عکس پروفایل */
+.avatar-area {
+  position: relative;
+  width: 190px;
+  height: 190px;
+  margin: 0 auto 25px;
+}
+
+.avatar-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 5px solid #16b8ff;
+  box-shadow:
+    0 0 12px #00aaff,
+    0 0 30px #008cff,
+    inset 0 0 20px #008cff;
+  animation: ring 3s linear infinite;
+}
+
+.avatar-ring::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border: 2px dashed #a4eaff;
+  border-radius: 50%;
+  animation: spin 15s linear infinite;
+}
+
+@keyframes ring {
+  50% { box-shadow: 0 0 30px #00aaff, 0 0 55px #008cff; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.avatar {
+  position: absolute;
+  inset: 10px;
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #b9eaff;
+}
+
+/* پلنگ تزئینی */
+.panther {
+  position: absolute;
+  top: 45px;
+  right: -8px;
+  font-size: 75px;
+  filter: drop-shadow(0 0 15px #008cff);
+  opacity: .9;
+  animation: pantherGlow 3s infinite alternate;
+}
+
+@keyframes pantherGlow {
+  to { filter: drop-shadow(0 0 28px #00aaff); }
+}
+
+/* کارت لینک ها */
+.inner-title {
+  font-size: 37px;
+  font-weight: 900;
+  color: transparent;
+  background: linear-gradient(#fff, #65caff, #087acb);
+  background-clip: text;
+  -webkit-background-clip: text;
+  filter: drop-shadow(0 0 10px #008cff);
+}
+
+.official {
+  color: #c1eaff;
+  font-size: 12px;
+  letter-spacing: 5px;
+  margin-bottom: 25px;
+}
+
+.links {
+  display: grid;
+  gap: 12px;
+}
+
+.link {
+  min-height: 65px;
+  padding: 12px 17px;
+  border: 1px solid #08aaff;
+  border-radius: 18px;
+  background: linear-gradient(100deg, #001329, #061e3c);
+  color: white;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 0 12px #008cff55, inset 0 0 15px #008cff12;
+  transition: .3s;
+  font-size: 16px;
+}
+
+.link:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 0 25px #008cffaa;
+  background: #06305a;
+}
+
+.link .symbol {
+  font-size: 26px;
+  color: #8fe2ff;
+  text-shadow: 0 0 12px #008cff;
+}
+
+.link .arrow {
+  color: #54caff;
+  font-size: 25px;
+}
+
+.link .name {
+  direction: ltr;
+  font-weight: 600;
+}
+
+/* دکمه های پایین */
+.actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 23px;
+}
+
+.action {
+  border: 1px solid #079dff;
+  background: #03162d;
+  color: #c7edff;
+  border-radius: 15px;
+  padding: 12px 3px;
+  text-decoration: none;
+  font-family: inherit;
+  cursor: pointer;
+  font-size: 10px;
+  box-shadow: 0 0 12px #008cff33;
+  transition: .3s;
+}
+
+.action:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 22px #008cff;
+}
+
+.action .icon {
+  display: block;
+  font-size: 26px;
+  margin-bottom: 7px;
+}
+
+/* موزیک پلیر */
+.player {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #079dff;
+  border-radius: 24px;
+  padding: 12px;
+  margin-top: 23px;
+  background: #00152c;
+  box-shadow: 0 0 20px #008cff55;
+}
+
+.play {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border: 2px solid #36bfff;
+  border-radius: 50%;
+  background: #001b36;
+  color: #9be5ff;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 0 18px #008cff;
+}
+
+.bars {
+  height: 35px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.bar {
+  width: 4px;
+  height: 10px;
+  background: #14baff;
+  border-radius: 5px;
+  box-shadow: 0 0 8px #008cff;
+}
+
+.player.active .bar {
+  animation: equalize .6s infinite alternate ease-in-out;
+}
+
+.bar:nth-child(3n) { animation-delay: .2s; }
+.bar:nth-child(2n) { animation-delay: .4s; }
+
+@keyframes equalize {
+  to { height: 32px; }
+}
+
+.footer {
+  margin-top: 24px;
+  color: #a9ddff;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.footer strong {
+  color: white;
+  text-shadow: 0 0 12px #008cff;
+}
+
+@media(max-width:380px) {
+  .card { padding: 25px 15px; }
+  .avatar-area { width: 155px; height: 155px; }
+  .actions { gap: 5px; }
+  .action { font-size: 9px; }
 }
 </style>
 </head>
+
 <body>
 
-<div class="card">
- <img src="images/sinok-bg.png" alt="SINOK Digital Identity">
+<div id="stars"></div>
+<div class="orb one"></div>
+<div class="orb two"></div>
 
- <div class="hotspots">
-  <a class="hotspot rubika"
-     href="https://rubika.ir/B4loch_OK"
-     target="_blank" rel="noopener"
-     aria-label="ورود به روبیکا"></a>
+<main class="container">
+<section class="card">
 
-  <a class="hotspot instagram"
-     href="https://instagram.com/sin7o_k"
-     target="_blank" rel="noopener"
-     aria-label="ورود به اینستاگرام"></a>
+  <div class="crown">♛</div>
+  <h1 class="brand">SINOK</h1>
+  <div class="tag">— DIGITAL IDENTITY —</div>
 
-  <a class="hotspot call"
-     href="tel:9961083578"
-     aria-label="تماس تلفنی"></a>
+  <div class="slogan">
+    Dream Bigger...<br>
+    Be Stronger...
+  </div>
 
-  <a class="hotspot contact"
-     href="contact.vcf"
-     download
-     aria-label="ذخیره مخاطب"></a>
+  <div class="avatar-area">
+    <div class="avatar-ring"></div>
+    <img class="avatar" src="images/profile.jpg" alt="SINOK Profile">
+  </div>
 
-  <button class="hotspot share" id="share"
-     aria-label="اشتراک گذاری سایت">اشتراک‌گذاری</button>
+  <div class="panther" aria-hidden="true">🐆</div>
 
-  <button class="hotspot music" id="music"
-     aria-label="پخش موسیقی">♫ موسیقی</button>
- </div>
-</div>
+  <div class="inner-title">SINOK</div>
+  <div class="official">— OFFICIAL CARD —</div>
 
-<button class="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
- ↑ بالا
-</button>
+  <div class="links">
+
+    <a class="link" href="https://rubika.ir/B4loch_OK" target="_blank" rel="noopener">
+      <span class="symbol">✦</span>
+      <span class="name">@B4loch_OK</span>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="link" href="https://instagram.com/sin7o_k" target="_blank" rel="noopener">
+      <span class="symbol">◎</span>
+      <span class="name">@sin7o_k</span>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="link" href="tel:9961083578">
+      <span class="symbol">☎</span>
+      <span>تماس با من</span>
+      <span class="arrow">›</span>
+    </a>
+
+  </div>
+
+  <div class="actions">
+
+    <a class="action" href="contact.vcf" download>
+      <span class="icon">♙</span>
+      ذخیره مخاطب
+    </a>
+
+    <button class="action" id="share">
+      <span class="icon">⌯</span>
+      اشتراک گذاری
+    </button>
+
+    <button class="action" id="music">
+      <span class="icon">♫</span>
+      پخش موزیک
+    </button>
+
+    <button class="action" id="top">
+      <span class="icon">↑</span>
+      رفتن به بالا
+    </button>
+
+  </div>
+
+  <div class="player" id="player">
+    <button class="play" id="play">▶</button>
+    <div class="bars" id="bars"></div>
+    <span style="color:#8cddff">♫</span>
+  </div>
+
+  <div class="footer">
+    POWERED BY <strong>SINOK</strong> 💎
+  </div>
+
+</section>
+</main>
 
 <script>
-document.getElementById("share").addEventListener("click",async()=>{
- const data={
-  title:"SINOK",
-  text:"Digital Identity | SINOK",
-  url:location.href
- };
- try{
-  if(navigator.share) await navigator.share(data);
-  else if(navigator.clipboard){
-   await navigator.clipboard.writeText(location.href);
-   alert("لینک سایت کپی شد!");
-  }else{
-   prompt("لینک سایت:",location.href);
+// ستاره ها
+const stars = document.getElementById("stars");
+
+for(let i=0; i<90; i++){
+  const star = document.createElement("span");
+  star.className = "star";
+  star.style.left = Math.random()*100+"%";
+  star.style.top = Math.random()*100+"%";
+  star.style.animationDelay = Math.random()*3+"s";
+  star.style.opacity = Math.random();
+  stars.appendChild(star);
+}
+
+// نوارهای موزیک
+const bars = document.getElementById("bars");
+
+for(let i=0; i<35; i++){
+  const bar = document.createElement("span");
+  bar.className = "bar";
+  bar.style.height = (5+Math.random()*25)+"px";
+  bars.appendChild(bar);
+}
+
+// اشتراک گذاری
+document.getElementById("share").onclick = async () => {
+  const data = {
+    title: "SINOK",
+    text: "کارت دیجیتال رسمی SINOK",
+    url: location.href
+  };
+
+  if(navigator.share){
+    try { await navigator.share(data); } catch(e) {}
+  } else {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      alert("لینک سایت کپی شد!");
+    } catch(e) {
+      prompt("لینک سایت:", location.href);
+    }
   }
- }catch(e){}
-});
+};
 
-let audioContext,oscillator,gain,playing=false;
+// رفتن به بالا
+document.getElementById("top").onclick = () => {
+  window.scrollTo({top:0, behavior:"smooth"});
+};
 
-document.getElementById("music").addEventListener("click",async()=>{
- const button=document.getElementById("music");
+// موزیک الکترونیکی
+let audio = null;
+let oscillators = [];
+let isPlaying = false;
 
- if(!playing){
-  const AudioContext=window.AudioContext||window.webkitAudioContext;
-  if(!AudioContext){alert("مرورگر شما از پخش موسیقی پشتیبانی نمی‌کند.");return}
-  audioContext=audioContext||new AudioContext();
-  await audioContext.resume();
+function startAudio(){
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if(!AudioContext){
+    alert("مرورگر شما از پخش صدا پشتیبانی نمی‌کند.");
+    return;
+  }
 
-  oscillator=audioContext.createOscillator();
-  gain=audioContext.createGain();
-  oscillator.type="sine";
-  oscillator.frequency.value=110;
-  gain.gain.value=0.035;
-  oscillator.connect(gain);
-  gain.connect(audioContext.destination);
-  oscillator.start();
-  playing=true;
-  button.textContent="■ توقف موسیقی";
- }else{
-  oscillator.stop();
-  oscillator=null;
-  playing=false;
-  button.textContent="♫ موسیقی";
- }
-});
+  audio = new AudioContext();
+
+  [110,164.81,220].forEach((freq)=>{
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+
+    osc.type = "sine";
+    osc.frequency.value = freq;
+    gain.gain.value = 0.018;
+
+    osc.connect(gain);
+    gain.connect(audio.destination);
+    osc.start();
+
+    oscillators.push(osc);
+  });
+
+  isPlaying = true;
+  updatePlayer();
+}
+
+function stopAudio(){
+  oscillators.forEach(o => {
+    try { o.stop(); } catch(e) {}
+  });
+  oscillators = [];
+
+  if(audio){
+    audio.close();
+    audio = null;
+  }
+
+  isPlaying = false;
+  updatePlayer();
+}
+
+function updatePlayer(){
+  document.getElementById("player").classList.toggle("active",isPlaying);
+  document.getElementById("play").textContent = isPlaying ? "Ⅱ" : "▶";
+  document.getElementById("music").querySelector(".icon").textContent =
+    isPlaying ? "Ⅱ" : "♫";
+  document.getElementById("music").lastChild.textContent =
+    isPlaying ? " توقف موزیک" : " پخش موزیک";
+}
+
+document.getElementById("play").onclick = () => {
+  if(isPlaying) stopAudio();
+  else startAudio();
+};
+
+document.getElementById("music").onclick = () => {
+  if(isPlaying) stopAudio();
+  else startAudio();
+};
 </script>
+
 </body>
 </html>
