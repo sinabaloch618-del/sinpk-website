@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sinpk | Digital Identity</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    background:
+        radial-gradient(circle at top, #30250c, transparent 45%),
+        #050505;
+    color: #fff;
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+.card {
+    width: 100%;
+    max-width: 410px;
+    padding: 38px 25px;
+    text-align: center;
+    border: 1px solid #b99545;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #171717, #080808);
+    box-shadow: 0 0 35px #c49a3a22;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile {
+    width: 145px;
+    height: 145px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #d5ad55;
+    padding: 5px;
+    box-shadow: 0 0 25px #d5ad5570;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: 40px;
+    color: #e6c16c;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #bda66d;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 32px;
+}
+
+.info {
+    display: block;
+    padding: 17px;
+    margin: 14px 0;
+    color: #e9d8a8;
+    text-decoration: none;
+    background: #111;
+    border: 1px solid #80652f;
+    border-radius: 13px;
+    font-size: 17px;
+    direction: ltr;
+    transition: .3s;
+}
+
+.info:hover {
+    background: #b18b3e;
+    color: #080808;
+    transform: translateY(-4px);
+    box-shadow: 0 5px 20px #c49a3a44;
+}
+
+.save {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 15px 28px;
+    color: #080808;
+    background: linear-gradient(135deg, #f1d58a, #a77c2e);
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.save:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #d5ad5570;
+}
+
+.footer {
+    margin-top: 30px;
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+.social-icon {
+    width: 24px;
+    height: 24px;
+    vertical-align: middle;
+    margin-left: 8px;
+    border-radius: 6px;
+}
+/* افکت طلایی دکمه‌ها */
+.info {
+    border: 1px solid #d4af37;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.2);
+    transition: all 0.3s ease;
+}
+
+.info:hover {
+    background: linear-gradient(135deg, #d4af37, #fff1a8);
+    color: #111;
+    box-shadow: 0 0 20px #d4af37;
+    transform: scale(1.05);
+}
+
+/* نور طلایی عکس پروفایل */
+.profile {
+    box-shadow: 0 0 15px #d4af37, 0 0 35px rgba(212, 175, 55, 0.5);
+    transition: 0.4s ease;
+}
+
+.profile:hover {
+    box-shadow: 0 0 25px #ffd700, 0 0 55px #d4af37;
+    transform: scale(1.04);
+}
+/* انیمیشن ورود کارت */
+body {
+    animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* درخشش طلایی پس‌زمینه */
+body::before {
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    background: #d4af37;
+    filter: blur(150px);
+    opacity: 0.15;
+    top: 10%;
+    left: 10%;
+    z-index: -1;
+    pointer-events: none;
+}
+h1 {
+    background: linear-gradient(
+        90deg,
+        #b8860b,
+        #fff1a8,
+        #d4af37,
+        #fff1a8,
+        #b8860b
+    );
+    background-size: 200% auto;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: goldShine 3s linear infinite;
+}
+
+@keyframes goldShine {
+    to {
+        background-position: 200% center;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+
+    <img class="profile"
+         src="images/profile.jpg"
+         alt="Sinpk">
+
+    <h1>Sinok</h1>
+
+    <div class="subtitle">PERSONAL DIGITAL CARD</div>
+
+    <a class="info" href="https://rubika.ir/B4loch_OK">
+    <img class="social-icon" src="https://www.google.com/s2/favicons?domain=rubika.ir&sz=64" alt="Rubika">
+    @B4loch_OK
+</a>
+
+<a class="info" href="https://instagram.com/sin7o_k">
+    <img class="social-icon" src="https://www.google.com/s2/favicons?domain=instagram.com&sz=64" alt="Instagram">
+    @sin7o_k
+</a>
+
+    <a class="info" href="tel:9961083578">
+        📞 9961083578
+    </a>
+
+    <a class="save" href="contact.vcf">
+        ✦ ذخیره مخاطب ✦
+    </a>
+
+    <div class="footer">SINPK © 2026</div>
+
+</div>
+</body>
+</html>
